@@ -8,6 +8,7 @@
     "db:sqlite": "node prisma-switch.js sqlite",
     "db:postgres": "node prisma-switch.js postgres",
     "build": "tsc",
+    "deploy": "node prisma-switch.js postgres && tsc && npx prisma db push",
     "start": "node dist/index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
