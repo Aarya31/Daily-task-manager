@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05050a;
+  --foreground: #f8fafc;
+  
+  --primary-blue: #00f0ff;
+  --primary-purple: #bd00ff;
+  --secondary-green: #00ff66;
+  --secondary-gold: #ffd700;
+  
+  --bg-card: rgba(13, 14, 28, 0.65);
+  --bg-card-border: rgba(0, 240, 255, 0.15);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cyber-blue: var(--primary-blue);
+  --color-cyber-purple: var(--primary-purple);
+  --color-cyber-green: var(--secondary-green);
+  --color-cyber-gold: var(--secondary-gold);
+  --color-card-bg: var(--bg-card);
+  --color-card-border: var(--bg-card-border);
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #15112e 0%, #05050a 60%);
+  color: var(--foreground);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Cyberpunk & Glassmorphism Utilities */
+.glass-panel {
+  background: rgba(13, 14, 28, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card {
+  background: rgba(18, 18, 35, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-purple {
+  background: rgba(18, 18, 35, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(189, 0, 255, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  border-color: rgba(0, 240, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.glass-card-purple:hover {
+  box-shadow: 0 0 20px rgba(189, 0, 255, 0.3);
+  border-color: rgba(189, 0, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.neon-text-blue {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6), 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.neon-text-purple {
+  text-shadow: 0 0 10px rgba(189, 0, 255, 0.6), 0 0 20px rgba(189, 0, 255, 0.3);
+}
+
+.neon-glow-blue {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.neon-glow-purple {
+  box-shadow: 0 0 15px rgba(189, 0, 255, 0.4);
+}
+
+.neon-glow-green {
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.4);
+}
+
+.cyber-button {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-purple));
+  color: #05050a;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(189, 0, 255, 0.6);
+}
+
+.cyber-button:active {
+  transform: scale(0.98);
+}
+
+/* Custom Scrollbar for gaming command center feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(13, 14, 28, 0.8);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--primary-blue), var(--primary-purple));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-blue);
+}
+
+/* Keyframes for animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.floating-element {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Custom progress ring */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.35s;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
